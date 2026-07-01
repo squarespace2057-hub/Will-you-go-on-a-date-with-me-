@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go On A Date With Me?</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; text-align: center; background-color: #ffe6e6; padding: 50px; }
+        .box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; max-width: 400px; width: 100%; position: relative; }
+        h1 { color: #ff4d6d; }
+        button { font-size: 18px; padding: 10px 25px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; transition: 0.2s; }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #f44336; color: white; position: absolute; }
+        .hidden { display: none; }
+        select, input[type="time"] { width: 80%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        #submitBtn { background-color: #ff4d6d; color: white; width: 80%; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <!-- Step 1: Proposal -->
+    <div id="step1">
+        <h1>Will you go on a date with me? 🥰</h1>
+        <button id="yesBtn" onclick="nextStep()">Yes</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+    </div>
+
+    <!-- Step 2: Time & Food Selection -->
+    <div id="step2" class="hidden">
+        <h1>Yayyy! 🎉 Choose Details:</h1>
+        <form action="https://formspree.io" method="POST" id="dateForm">
+            <label><b>কোন সময় আসবা?</b></label><br>
+            <input type="time" name="Time" required><br><br>
+
+            <label><b>কী খেতে চাও?</b></label><br>
+            <select name="Food" required>
+                <option value="">-- একটা বেছে নাও --</option>
+                <option value="Coffee & Pastry">☕ Coffee & Pastry</option>
+                <option value="Pizza & Chill">🍕 Pizza</option>
+                <option value="Burger & Fries">🍔 Burger</option>
+                <option value="Ice Cream Date">🍦 Ice Cream</option>
+            </select><br><br>
+
+            <button type="submit" id="submitBtn">Done! ❤️</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // No বাটন দূরে সরানোর ম্যাজিক
+    function moveButton() {
+        const noBtn = document.getElementById('noBtn');
+        const box = document.querySelector('.box');
+        
+        // বক্সের ভেতরের যেকোনো র‍্যান্ডম জায়গায় বাটনটি চলে যাবে
+        const maxX = box.clientWidth - noBtn.clientWidth - 20;
+        const maxY = box.clientHeight - noBtn.clientHeight - 20;
+        
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+        
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+    }
+
+    // Yes চাপলে পরের ধাপে যাওয়ার ফাংশন
+    function nextStep() {
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
